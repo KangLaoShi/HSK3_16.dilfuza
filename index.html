@@ -1,0 +1,698 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01//EN" "http://www.w3.org/TR/html4/strict.dtd">
+<html>
+<head>
+  <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+  <meta http-equiv="Content-Style-Type" content="text/css">
+  <title></title>
+  <meta name="Generator" content="Cocoa HTML Writer">
+  <meta name="CocoaVersion" content="2685.3">
+  <style type="text/css">
+    p.p1 {margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Helvetica}
+    p.p2 {margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Helvetica; min-height: 14.0px}
+  </style>
+</head>
+<body>
+<p class="p1">&lt;!DOCTYPE html&gt;</p>
+<p class="p1">&lt;html lang="zh-CN"&gt;</p>
+<p class="p1">&lt;head&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;meta charset="UTF-8"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;title&gt;HSK 3 Lesson 17 - Dilfuza Kāng lǎo shī&lt;/title&gt;</p>
+<p class="p2"><span class="Apple-converted-space">    </span></p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;!-- Tailwind CSS --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;script src="https://cdn.tailwindcss.com"&gt;&lt;/script&gt;</p>
+<p class="p2"><span class="Apple-converted-space">    </span></p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;!-- React &amp; ReactDOM --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;script crossorigin src="https://unpkg.com/react@18/umd/react.production.min.js"&gt;&lt;/script&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"&gt;&lt;/script&gt;</p>
+<p class="p2"><span class="Apple-converted-space">    </span></p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;!-- Babel for in-browser JSX compilation --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;script src="https://unpkg.com/@babel/standalone/babel.min.js"&gt;&lt;/script&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;style&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>/* 自定义 3D 翻转动画样式 */</p>
+<p class="p1"><span class="Apple-converted-space">        </span>.perspective-1000 { perspective: 1000px; }</p>
+<p class="p1"><span class="Apple-converted-space">        </span>.transform-style-3d { transform-style: preserve-3d; }</p>
+<p class="p1"><span class="Apple-converted-space">        </span>.rotate-y-180 { transform: rotateY(180deg); }</p>
+<p class="p1"><span class="Apple-converted-space">        </span>.backface-hidden { backface-visibility: hidden; }</p>
+<p class="p2"><span class="Apple-converted-space">        </span></p>
+<p class="p1"><span class="Apple-converted-space">        </span>/* 隐藏滚动条但保留滚动功能 */</p>
+<p class="p1"><span class="Apple-converted-space">        </span>.no-scrollbar::-webkit-scrollbar { display: none; }</p>
+<p class="p1"><span class="Apple-converted-space">        </span>.no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/style&gt;</p>
+<p class="p1">&lt;/head&gt;</p>
+<p class="p1">&lt;body class="bg-gray-50 font-sans"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;div id="root"&gt;&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;script type="text/babel"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>const { useState, useEffect } = React;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>// --- SVG ICON COMPONENTS ---</p>
+<p class="p1"><span class="Apple-converted-space">        </span>const Play = ({ size = 24, className = "" }) =&gt; (</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;svg xmlns="http://www.w3.org/2000/svg" width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className={className}&gt;&lt;polygon points="5 3 19 12 5 21 5 3"&gt;&lt;/polygon&gt;&lt;/svg&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>);</p>
+<p class="p1"><span class="Apple-converted-space">        </span>const ChevronLeft = ({ size = 24, className = "" }) =&gt; (</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;svg xmlns="http://www.w3.org/2000/svg" width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className={className}&gt;&lt;polyline points="15 18 9 12 15 6"&gt;&lt;/polyline&gt;&lt;/svg&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>);</p>
+<p class="p1"><span class="Apple-converted-space">        </span>const ChevronRight = ({ size = 24, className = "" }) =&gt; (</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;svg xmlns="http://www.w3.org/2000/svg" width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className={className}&gt;&lt;polyline points="9 18 15 12 9 6"&gt;&lt;/polyline&gt;&lt;/svg&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>);</p>
+<p class="p1"><span class="Apple-converted-space">        </span>const CheckCircle2 = ({ size = 24, className = "" }) =&gt; (</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;svg xmlns="http://www.w3.org/2000/svg" width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className={className}&gt;&lt;path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"&gt;&lt;/path&gt;&lt;polyline points="22 4 12 14.01 9 11.01"&gt;&lt;/polyline&gt;&lt;/svg&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>);</p>
+<p class="p1"><span class="Apple-converted-space">        </span>const XCircle = ({ size = 24, className = "" }) =&gt; (</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;svg xmlns="http://www.w3.org/2000/svg" width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className={className}&gt;&lt;circle cx="12" cy="12" r="10"&gt;&lt;/circle&gt;&lt;line x1="15" y1="9" x2="9" y2="15"&gt;&lt;/line&gt;&lt;line x1="9" y1="9" x2="15" y2="15"&gt;&lt;/line&gt;&lt;/svg&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>);</p>
+<p class="p1"><span class="Apple-converted-space">        </span>const RefreshCcw = ({ size = 24, className = "" }) =&gt; (</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;svg xmlns="http://www.w3.org/2000/svg" width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className={className}&gt;&lt;path d="M3 2v6h6"&gt;&lt;/path&gt;&lt;path d="M21 12A9 9 0 0 0 6 5.3L3 8"&gt;&lt;/path&gt;&lt;path d="M21 22v-6h-6"&gt;&lt;/path&gt;&lt;path d="M3 12a9 9 0 0 0 15 6.7l3-2.7"&gt;&lt;/path&gt;&lt;/svg&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>);</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>// --- DATA ---</p>
+<p class="p1"><span class="Apple-converted-space">        </span>const vocabData = [</p>
+<p class="p1"><span class="Apple-converted-space">          </span>{ hanzi: '请假', pinyin: 'qǐng jià', uzb: "ta'til olmoq", rus: 'брать отпуск', eng: 'ask for leave' },</p>
+<p class="p1"><span class="Apple-converted-space">          </span>{ hanzi: '一共', pinyin: 'yígòng', uzb: "hammasi bo'lib, jami", rus: 'всего, итого', eng: 'altogether' },</p>
+<p class="p1"><span class="Apple-converted-space">          </span>{ hanzi: '邻居', pinyin: 'línjū', uzb: "qo'shni", rus: 'сосед', eng: 'neighbor' },</p>
+<p class="p1"><span class="Apple-converted-space">          </span>{ hanzi: '后来', pinyin: 'hòulái', uzb: "keyinchalik", rus: 'позже, потом', eng: 'later' },</p>
+<p class="p1"><span class="Apple-converted-space">          </span>{ hanzi: '爱好', pinyin: 'àihào', uzb: "qiziqishlar, xobbi", rus: 'хобби', eng: 'hobby' },</p>
+<p class="p1"><span class="Apple-converted-space">          </span>{ hanzi: '办法', pinyin: 'bànfǎ', uzb: "chora, usul", rus: 'метод, способ', eng: 'method, way' },</p>
+<p class="p1"><span class="Apple-converted-space">          </span>{ hanzi: '饱', pinyin: 'bǎo', uzb: "to'ymoq", rus: 'сытый', eng: 'full (eating)' },</p>
+<p class="p1"><span class="Apple-converted-space">          </span>{ hanzi: '为了', pinyin: 'wèile', uzb: "uchun", rus: 'для, ради', eng: 'for, for the sake of' },</p>
+<p class="p1"><span class="Apple-converted-space">          </span>{ hanzi: '决定', pinyin: 'juédìng', uzb: "qaror qilmoq", rus: 'решать', eng: 'decide' },</p>
+<p class="p1"><span class="Apple-converted-space">          </span>{ hanzi: '选择', pinyin: 'xuǎnzé', uzb: "tanlamoq", rus: 'выбирать', eng: 'choose' },</p>
+<p class="p1"><span class="Apple-converted-space">          </span>{ hanzi: '冬天', pinyin: 'dōngtiān', uzb: "qish fasli", rus: 'зима', eng: 'winter' },</p>
+<p class="p1"><span class="Apple-converted-space">          </span>{ hanzi: '必须', pinyin: 'bìxū', uzb: "shart, lozim", rus: 'необходимо, должно', eng: 'must' },</p>
+<p class="p1"><span class="Apple-converted-space">          </span>{ hanzi: '根据', pinyin: 'gēnjù', uzb: "asosida", rus: 'согласно, на основании', eng: 'according to' },</p>
+<p class="p1"><span class="Apple-converted-space">          </span>{ hanzi: '情况', pinyin: 'qíngkuàng', uzb: "vaziyat, holat", rus: 'ситуация, обстановка', eng: 'situation' },</p>
+<p class="p1"><span class="Apple-converted-space">          </span>{ hanzi: '口', pinyin: 'kǒu', uzb: "og'iz", rus: 'рот', eng: 'mouth' },</p>
+<p class="p1"><span class="Apple-converted-space">          </span>{ hanzi: '渴', pinyin: 'kě', uzb: "chanqamoq", rus: 'испытывающий жажду', eng: 'thirsty' },</p>
+<p class="p1"><span class="Apple-converted-space">        </span>];</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>const dialogueData = [</p>
+<p class="p1"><span class="Apple-converted-space">          </span>{</p>
+<p class="p1"><span class="Apple-converted-space">            </span>title: "1. 在公司 (Ishxonada / В офисе / In the company)",</p>
+<p class="p1"><span class="Apple-converted-space">            </span>lines: [</p>
+<p class="p1"><span class="Apple-converted-space">              </span>{ speaker: "小丽", hanzi: "周经理，下个星期我可以请几天假吗？", pinyin: "Zhōu jīnglǐ, xià ge xīngqī wǒ kěyǐ qǐng jǐ tiān jià ma?", uzb: "Direktor Chjou, kelasi hafta necha kunga ta'til olsam bo'ladi?", rus: "Менеджер Чжоу, могу ли я взять отпуск на несколько дней на следующей неделе?", eng: "Manager Zhou, can I ask for a few days of leave next week?" },</p>
+<p class="p1"><span class="Apple-converted-space">              </span>{ speaker: "周明", hanzi: "你有什么事？", pinyin: "Nǐ yǒu shénme shì?", uzb: "Nima ishingiz bor?", rus: "Что у вас случилось?", eng: "What do you have going on?" },</p>
+<p class="p1"><span class="Apple-converted-space">              </span>{ speaker: "小丽", hanzi: "我的一个老朋友结婚，我跟他两年没见了。", pinyin: "Wǒ de yí ge lǎo péngyou jiéhūn, wǒ gēn tā liǎng nián méi jiàn le.", uzb: "Bitta eski do'stim to'y qilyapti, u bilan ko'rishmaganimga ikki yil bo'ldi.", rus: "Один мой старый друг женится, я не видела его два года.", eng: "An old friend of mine is getting married, I haven't seen him for two years." },</p>
+<p class="p1"><span class="Apple-converted-space">              </span>{ speaker: "周明", hanzi: "你一共想请几天假？", pinyin: "Nǐ yígòng xiǎng qǐng jǐ tiān jià?", uzb: "Jami necha kunga ta'til olmoqchisiz?", rus: "На сколько дней всего вы хотите взять отпуск?", eng: "How many days of leave do you want to take in total?" },</p>
+<p class="p1"><span class="Apple-converted-space">              </span>{ speaker: "小丽", hanzi: "三天。", pinyin: "Sān tiān.", uzb: "Uch kunga.", rus: "На три дня.", eng: "Three days." }</p>
+<p class="p1"><span class="Apple-converted-space">            </span>]</p>
+<p class="p1"><span class="Apple-converted-space">          </span>},</p>
+<p class="p1"><span class="Apple-converted-space">          </span>{</p>
+<p class="p1"><span class="Apple-converted-space">            </span>title: "2. 在公司 (Ishxonada / В офисе / In the company)",</p>
+<p class="p1"><span class="Apple-converted-space">            </span>lines: [</p>
+<p class="p1"><span class="Apple-converted-space">              </span>{ speaker: "同事", hanzi: "小丽，那个高高的男人是你们公司的吗？你对他了解吗？", pinyin: "Xiǎolì, nà ge gāogāo de nánrén shì nǐmen gōngsī de ma? Nǐ duì tā liǎojiě ma?", uzb: "Xiaoli, anavi baland bo'yli erkak sizlarning kompaniyangizdanmi? Uni yaxshi bilasizmi?", rus: "Сяоли, тот высокий мужчина из вашей компании? Ты его хорошо знаешь?", eng: "Xiaoli, is that tall man from your company? Do you know him well?" },</p>
+<p class="p1"><span class="Apple-converted-space">              </span>{ speaker: "小丽", hanzi: "我们过去是邻居，后来是大学同学，关系一直很不错。", pinyin: "Wǒmen guòqù shì línjū, hòulái shì dàxué tóngxué, guānxì yìzhí hěn búcuò.", uzb: "Biz oldin qo'shni edik, keyinchalik universitetda kursdosh bo'ldik, munosabatlarimiz doim yaxshi bo'lgan.", rus: "Раньше мы были соседями, а потом однокурсниками в университете, у нас всегда были очень хорошие отношения.", eng: "We used to be neighbors, and later college classmates, our relationship has always been very good." },</p>
+<p class="p1"><span class="Apple-converted-space">              </span>{ speaker: "同事", hanzi: "他一般喜欢做什么？", pinyin: "Tā yìbān xǐhuan zuò shénme?", uzb: "U odatda nima qilishni yaxshi ko'radi?", rus: "Что он обычно любит делать?", eng: "What does he usually like to do?" },</p>
+<p class="p1"><span class="Apple-converted-space">              </span>{ speaker: "小丽", hanzi: "他有很多爱好，唱歌、画画儿、踢足球，什么都会。", pinyin: "Tā yǒu hěn duō àihào, chànggē, huà huàr, tī zúqiú, shénme dōu huì.", uzb: "Uning xobbisi juda ko'p, qo'shiq aytish, rasm chizish, futbol o'ynash, hammasini eplaydi.", rus: "У него много хобби: пение, рисование, футбол, он умеет всё.", eng: "He has many hobbies: singing, drawing, playing soccer, he can do everything." },</p>
+<p class="p1"><span class="Apple-converted-space">              </span>{ speaker: "同事", hanzi: "真的？那你介绍我们认识认识吧。", pinyin: "Zhēn de? Nà nǐ jièshào wǒmen rènshi rènshi ba.", uzb: "Rostdanmi? Unda bizni tanishtirib qo'ying.", rus: "Правда? Тогда познакомь нас.", eng: "Really? Then introduce us." },</p>
+<p class="p1"><span class="Apple-converted-space">              </span>{ speaker: "小丽", hanzi: "不行，现在他是我丈夫。", pinyin: "Bù xíng, xiànzài tā shì wǒ zhàngfu.", uzb: "Yo'q, hozir u mening erim.", rus: "Нет, сейчас он мой муж.", eng: "No, now he is my husband." }</p>
+<p class="p1"><span class="Apple-converted-space">            </span>]</p>
+<p class="p1"><span class="Apple-converted-space">          </span>},</p>
+<p class="p1"><span class="Apple-converted-space">          </span>{</p>
+<p class="p1"><span class="Apple-converted-space">            </span>title: "3. 在家 (Uyda / Дома / At home)",</p>
+<p class="p1"><span class="Apple-converted-space">            </span>lines: [</p>
+<p class="p1"><span class="Apple-converted-space">              </span>{ speaker: "周太太", hanzi: "最近我觉得哪儿都不舒服，你带我去医院检查检查吧。", pinyin: "Zuìjìn wǒ juéde nǎr dōu bù shūfu, nǐ dài wǒ qù yīyuàn jiǎnchá jiǎnchá ba.", uzb: "Yaqinda hech qayerim o'zimga yoqmayapti, meni kasalxonaga olib borib tekshirtiring.", rus: "В последнее время я везде чувствую себя нехорошо, отвези меня в больницу провериться.", eng: "Recently I feel uncomfortable everywhere, take me to the hospital for a check-up." },</p>
+<p class="p1"><span class="Apple-converted-space">              </span>{ speaker: "周明", hanzi: "不用去医院，谁都有办法看好你的“病”。我问你，你多久没运动了？", pinyin: "Bú yòng qù yīyuàn, shéi dōu yǒu bànfǎ kànhǎo nǐ de 'bìng'. Wǒ wèn nǐ, nǐ duōjiǔ méi yùndòng le?", uzb: "Kasalxonaga borish shart emas, sening 'kasalingni' davolashni hamma biladi. Sendan so'rasam, qachondan beri sport bilan shug'ullanmading?", rus: "В больницу идти не нужно, любой найдет способ вылечить твою 'болезнь'. Скажи мне, как давно ты не занималась спортом?", eng: "No need to go to the hospital, everyone has a way to cure your 'illness'. Let me ask you, how long has it been since you exercised?" },</p>
+<p class="p1"><span class="Apple-converted-space">              </span>{ speaker: "周太太", hanzi: "我三年没运动了。", pinyin: "Wǒ sān nián méi yùndòng le.", uzb: "Uch yildan beri sport bilan shug'ullanmadim.", rus: "Я не занималась спортом три года.", eng: "I haven't exercised for three years." },</p>
+<p class="p1"><span class="Apple-converted-space">              </span>{ speaker: "周明", hanzi: "谁都知道运动对身体好。但是你吃饱了就睡。", pinyin: "Shéi dōu zhīdào yùndòng duì shēntǐ hǎo. Dànshì nǐ chībǎo le jiù shuì.", uzb: "Sport sog'liq uchun foydali ekanini hamma biladi. Lekin sen to'yib ovqatlanasan-u, uxlaysan.", rus: "Все знают, что спорт полезен для здоровья. Но ты, как только наешься, сразу ложишься спать.", eng: "Everyone knows that exercise is good for the body. But you go to sleep as soon as you are full." },</p>
+<p class="p1"><span class="Apple-converted-space">              </span>{ speaker: "周太太", hanzi: "为了健康，我真应该多锻炼锻炼了。从明天起，我决定每天去长跑。", pinyin: "Wèile jiànkāng, wǒ zhēn yīnggāi duō duànliàn duànliàn le. Cóng míngtiān qǐ, wǒ juédìng měitiān qù chángpǎo.", uzb: "Sog'lig'im uchun, haqiqatan ham ko'proq shug'ullanishim kerak. Ertadan boshlab har kuni uzoq masofaga yugurishga qaror qildim.", rus: "Ради здоровья мне действительно стоит больше тренироваться. С завтрашнего дня я решаю каждый день бегать на длинные дистанции.", eng: "For the sake of health, I really should exercise more. From tomorrow, I decide to go for a long run every day." }</p>
+<p class="p1"><span class="Apple-converted-space">            </span>]</p>
+<p class="p1"><span class="Apple-converted-space">          </span>},</p>
+<p class="p1"><span class="Apple-converted-space">          </span>{</p>
+<p class="p1"><span class="Apple-converted-space">            </span>title: "4. 课文 (Matn / Текст / Text)",</p>
+<p class="p1"><span class="Apple-converted-space">            </span>lines: [</p>
+<p class="p1"><span class="Apple-converted-space">              </span>{ speaker: "", hanzi: "“运动很重要”这句话谁都懂。但是你知道怎么运动吗？", pinyin: "'Yùndòng hěn zhòngyào' zhè jù huà shéi dōu dǒng. Dànshì nǐ zhīdào zěnme yùndòng ma?", uzb: "'Sport juda muhim' degan gapni hamma tushunadi. Lekin qanday shug'ullanishni bilasizmi?", rus: "Фразу 'Спорт очень важен' понимают все. Но знаете ли вы, как заниматься спортом?", eng: "Everyone understands the phrase 'Exercise is very important.' But do you know how to exercise?" },</p>
+<p class="p1"><span class="Apple-converted-space">              </span>{ speaker: "", hanzi: "第一，要选择“对”的时间。一般来说，早上9点是最好的时间，冬天要再晚一些。", pinyin: "Dì yī, yào xuǎnzé 'duì' de shíjiān. Yìbān lái shuō, zǎoshang jiǔ diǎn shì zuì hǎo de shíjiān, dōngtiān yào zài wǎn yìxiē.", uzb: "Birinchidan, 'to'g'ri' vaqtni tanlash kerak. Umuman olganda, ertalab soat 9 eng yaxshi vaqt, qishda biroz kechroq.", rus: "Во-первых, нужно выбрать 'правильное' время. В общем, 9 часов утра - лучшее время, зимой должно быть немного позже.", eng: "First, you must choose the 'right' time. Generally speaking, 9 a.m. is the best time, and it should be a little later in winter." },</p>
+<p class="p1"><span class="Apple-converted-space">              </span>{ speaker: "", hanzi: "第二，要选择“对”的地点，公园、山上、游泳馆，这些地方都可以运动。", pinyin: "Dì èr, yào xuǎnzé 'duì' de dìdiǎn, gōngyuán, shānshang, yóuyǒngguǎn, zhèxiē dìfang dōu kěyǐ yùndòng.", uzb: "Ikkinchidan, 'to'g'ri' joyni tanlash kerak, park, tog', basseyn, bu joylarning barchasida shug'ullanish mumkin.", rus: "Во-вторых, нужно выбрать 'правильное' место: парк, горы, бассейн, во всех этих местах можно заниматься спортом.", eng: "Second, you must choose the 'right' place. Parks, mountains, and swimming pools are all places where you can exercise." },</p>
+<p class="p1"><span class="Apple-converted-space">              </span>{ speaker: "", hanzi: "第三，必须要根据自己的健康情况运动。如果你很久没爬山或者游泳了，运动一会儿就一定要休息休息。", pinyin: "Dì sān, bìxū yào gēnjù zìjǐ de jiànkāng qíngkuàng yùndòng. Rúguǒ nǐ hěn jiǔ méi páshān huòzhě yóuyǒng le, yùndòng yíhuìr jiù yídìng yào xiūxi xiūxi.", uzb: "Uchinchidan, o'z sog'ligingiz holatiga qarab shug'ullanishingiz shart. Agar uzoq vaqt tog'ga chiqmagan yoki suzmagan bo'lsangiz, biroz shug'ullanib, albatta dam olishingiz kerak.", rus: "В-третьих, необходимо заниматься спортом в соответствии с состоянием своего здоровья. Если вы давно не поднимались в горы или не плавали, после небольшой тренировки обязательно нужно отдохнуть.", eng: "Third, you must exercise according to your own health condition. If you haven't climbed a mountain or swam for a long time, you must rest for a while after exercising for a short time." },</p>
+<p class="p1"><span class="Apple-converted-space">              </span>{ speaker: "", hanzi: "还要记得刚运动完口渴的时候，不要马上喝水。", pinyin: "Hái yào jìde gāng yùndòng wán kǒukě de shíhou, bú yào mǎshàng hē shuǐ.", uzb: "Yana yodda tutingki, sportdan keyin chanqaganingizda darhol suv ichmang.", rus: "Также помните, что когда вы испытываете жажду сразу после занятий спортом, не нужно сразу пить воду.", eng: "Also remember that when you are thirsty just after exercising, do not drink water immediately." }</p>
+<p class="p1"><span class="Apple-converted-space">            </span>]</p>
+<p class="p1"><span class="Apple-converted-space">          </span>}</p>
+<p class="p1"><span class="Apple-converted-space">        </span>];</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>const grammarData = [</p>
+<p class="p1"><span class="Apple-converted-space">          </span>{</p>
+<p class="p1"><span class="Apple-converted-space">            </span>titleHanzi: "1. 双音节动词重叠",</p>
+<p class="p1"><span class="Apple-converted-space">            </span>titleUz: "Ikki bo'g'inli fe'llarning takrorlanishi",</p>
+<p class="p1"><span class="Apple-converted-space">            </span>descUz: "Ikki bo'g'inli fe'llarning takrorlanishi 'ABAB' ko'rinishida bo'ladi (masalan, '休息休息'). Bu ish-harakatning qisqa vaqt davom etishini yoki urinishni ifodalaydi.",</p>
+<p class="p1"><span class="Apple-converted-space">            </span>descRus: "Редупликация двусложных глаголов имеет форму 'ABAB' (например, '休息休息'). Это выражает кратковременность действия или попытку.",</p>
+<p class="p1"><span class="Apple-converted-space">            </span>descEng: "The reduplication of disyllabic verbs takes the form of 'ABAB' (e.g., '休息休息'). It expresses a short duration of an action or an attempt.",</p>
+<p class="p1"><span class="Apple-converted-space">            </span>examples: [</p>
+<p class="p1"><span class="Apple-converted-space">              </span>"他是谁？你介绍介绍我们认识认识吧。",</p>
+<p class="p1"><span class="Apple-converted-space">              </span>"他是新来的，有时间你帮助帮助他吧。",</p>
+<p class="p1"><span class="Apple-converted-space">              </span>"这是本新书，你学习学习吧。",</p>
+<p class="p1"><span class="Apple-converted-space">              </span>"我真应该多锻炼锻炼了。"</p>
+<p class="p1"><span class="Apple-converted-space">            </span>]</p>
+<p class="p1"><span class="Apple-converted-space">          </span>},</p>
+<p class="p1"><span class="Apple-converted-space">          </span>{</p>
+<p class="p1"><span class="Apple-converted-space">            </span>titleHanzi: "2. 疑问代词活用3",</p>
+<p class="p1"><span class="Apple-converted-space">            </span>titleUz: "So'roq olmoshlarining qo'llanilishi",</p>
+<p class="p1"><span class="Apple-converted-space">            </span>descUz: "Xitoy tilida '谁', '什么', '怎么', '哪儿' kabi so'roq olmoshlari ma'lum bir doiradagi har bir narsani (istisnosiz) ifodalash uchun '都/也' bilan birga ishlatilishi mumkin.",</p>
+<p class="p1"><span class="Apple-converted-space">            </span>descRus: "В китайском языке вопросительные местоимения, такие как '谁', '什么', '怎么', '哪儿', могут использоваться вместе с '都/也' для обозначения каждого объекта в определенном диапазоне без исключений.",</p>
+<p class="p1"><span class="Apple-converted-space">            </span>descEng: "In Chinese, interrogative pronouns such as '谁', '什么', '怎么', '哪儿' can be used together with '都/也' to indicate every object within a certain scope without exception.",</p>
+<p class="p1"><span class="Apple-converted-space">            </span>examples: [</p>
+<p class="p1"><span class="Apple-converted-space">              </span>"谁都喜欢小丽。",</p>
+<p class="p1"><span class="Apple-converted-space">              </span>"小刚什么都喜欢吃。",</p>
+<p class="p1"><span class="Apple-converted-space">              </span>"我们怎么去公园都可以。",</p>
+<p class="p1"><span class="Apple-converted-space">              </span>"最近我觉得哪儿都不舒服。"</p>
+<p class="p1"><span class="Apple-converted-space">            </span>]</p>
+<p class="p1"><span class="Apple-converted-space">          </span>}</p>
+<p class="p1"><span class="Apple-converted-space">        </span>];</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>const grammarQuizData = [</p>
+<p class="p1"><span class="Apple-converted-space">          </span>{ q: "1. 他是新来的，有时间你___他吧。", options: ["帮助", "帮", "帮助帮助"], correct: 2 },</p>
+<p class="p1"><span class="Apple-converted-space">          </span>{ q: "2. 房间不太干净，我们___吧。", options: ["打扫打扫", "扫打", "扫一扫打"], correct: 0 },</p>
+<p class="p1"><span class="Apple-converted-space">          </span>{ q: "3. 这个周末太累了，我们___吧。", options: ["休息休息", "休休息息", "休息息"], correct: 0 },</p>
+<p class="p1"><span class="Apple-converted-space">          </span>{ q: "4. 我真应该多___了。", options: ["锻炼锻炼", "锻锻炼练", "锻炼"], correct: 0 },</p>
+<p class="p1"><span class="Apple-converted-space">          </span>{ q: "5. A: 谁喜欢吃苹果？ B: 我们___喜欢吃苹果。", options: ["谁都", "什么都", "怎么都"], correct: 0 },</p>
+<p class="p1"><span class="Apple-converted-space">          </span>{ q: "6. 最近我觉得___都不舒服。", options: ["哪儿", "谁", "什么"], correct: 0 },</p>
+<p class="p1"><span class="Apple-converted-space">          </span>{ q: "7. 这个问题太难了，我___不会做。", options: ["怎么都", "谁都", "哪儿都"], correct: 0 },</p>
+<p class="p1"><span class="Apple-converted-space">          </span>{ q: "8. 这个菜很好吃，我___喜欢吃。", options: ["什么都", "谁都", "哪儿都"], correct: 0 },</p>
+<p class="p1"><span class="Apple-converted-space">          </span>{ q: "9. 周末你去哪儿玩儿了？我___没去，在家里休息。", options: ["哪儿都", "谁都", "什么都"], correct: 0 },</p>
+<p class="p1"><span class="Apple-converted-space">          </span>{ q: "10. 你问小明吧，他___知道。", options: ["什么都", "哪儿都", "谁都"], correct: 0 },</p>
+<p class="p1"><span class="Apple-converted-space">          </span>{ q: "11. 这里的衣服太贵了，我___不想买。", options: ["什么都", "谁都", "怎么都"], correct: 0 },</p>
+<p class="p1"><span class="Apple-converted-space">          </span>{ q: "12. A: 我们怎么去公园？ B: ___去都可以。", options: ["怎么", "哪儿", "谁"], correct: 0 },</p>
+<p class="p1"><span class="Apple-converted-space">          </span>{ q: "13. 这是本新书，你___吧。", options: ["学习", "学习学习", "学学"], correct: 1 },</p>
+<p class="p1"><span class="Apple-converted-space">          </span>{ q: "14. 我刚到这儿，___都不认识。", options: ["谁", "哪儿", "什么"], correct: 0 },</p>
+<p class="p1"><span class="Apple-converted-space">          </span>{ q: "15. 运动很重要，这句话___懂。", options: ["谁都", "什么都", "怎么都"], correct: 0 }</p>
+<p class="p1"><span class="Apple-converted-space">        </span>];</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>const fillBlanksData = [</p>
+<p class="p1"><span class="Apple-converted-space">          </span>{ textBefore: "1. 老师，我不舒服，我想跟您", textAfter: "。", answer: "请假" },</p>
+<p class="p1"><span class="Apple-converted-space">          </span>{ textBefore: "2. 为了", textAfter: "中国文化，我常常去旅行。", answer: "了解" },</p>
+<p class="p1"><span class="Apple-converted-space">          </span>{ textBefore: "3. 我以前在美国学习，", textAfter: "来中国留学。", answer: "后来" },</p>
+<p class="p1"><span class="Apple-converted-space">          </span>{ textBefore: "4. 我最喜欢的季节是", textAfter: "。", answer: "冬天" },</p>
+<p class="p1"><span class="Apple-converted-space">          </span>{ textBefore: "5. 我的", textAfter: "跟你的不一样，我更喜欢游泳。", answer: "爱好" },</p>
+<p class="p1"><span class="Apple-converted-space">          </span>{ textBefore: "6. A: 你认识那个人吗？ B: 认识，他是我的新", textAfter: "。", answer: "邻居" },</p>
+<p class="p1"><span class="Apple-converted-space">          </span>{ textBefore: "7. A: 这次HSK你考得怎么样？ B: 好极了，", textAfter: "考了280分。", answer: "一共" },</p>
+<p class="p1"><span class="Apple-converted-space">          </span>{ textBefore: "8. A: 我的口语不太好，你帮我想想", textAfter: "吧。 B: 你最好多跟中国人聊聊天儿。", answer: "办法" },</p>
+<p class="p1"><span class="Apple-converted-space">          </span>{ textBefore: "9. A: 吃", textAfter: "了吗？ B: 当然了，你看我们点了这么多菜。", answer: "饱" },</p>
+<p class="p1"><span class="Apple-converted-space">          </span>{ textBefore: "10. A: 明年你打算回国吗？ B: 我还没", textAfter: "呢。", answer: "决定" }</p>
+<p class="p1"><span class="Apple-converted-space">        </span>];</p>
+<p class="p1"><span class="Apple-converted-space">        </span>const blankOptions = ['请假', '了解', '后来', '冬天', '爱好', '邻居', '一共', '办法', '饱', '决定'];</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>// --- HELPERS ---</p>
+<p class="p1"><span class="Apple-converted-space">        </span>const playAudio = (text) =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">          </span>if ('speechSynthesis' in window) {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>const utterance = new SpeechSynthesisUtterance(text);</p>
+<p class="p1"><span class="Apple-converted-space">            </span>utterance.lang = 'zh-CN';</p>
+<p class="p1"><span class="Apple-converted-space">            </span>utterance.rate = 0.85;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>window.speechSynthesis.speak(utterance);</p>
+<p class="p1"><span class="Apple-converted-space">          </span>}</p>
+<p class="p1"><span class="Apple-converted-space">        </span>};</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>const shuffleArray = (array) =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">          </span>let shuffled = [...array];</p>
+<p class="p1"><span class="Apple-converted-space">          </span>for (let i = shuffled.length - 1; i &gt; 0; i--) {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>const j = Math.floor(Math.random() * (i + 1));</p>
+<p class="p1"><span class="Apple-converted-space">            </span>[shuffled[i], shuffled[j]] = [shuffled[j], shuffled[i]];</p>
+<p class="p1"><span class="Apple-converted-space">          </span>}</p>
+<p class="p1"><span class="Apple-converted-space">          </span>return shuffled;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>};</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>// --- COMPONENTS ---</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>function Flashcards() {</p>
+<p class="p1"><span class="Apple-converted-space">          </span>const [currentIndex, setCurrentIndex] = useState(0);</p>
+<p class="p1"><span class="Apple-converted-space">          </span>const [isFlipped, setIsFlipped] = useState(false);</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">          </span>const nextCard = (e) =&gt; { e.stopPropagation(); setIsFlipped(false); setCurrentIndex((prev) =&gt; (prev + 1) % vocabData.length); };</p>
+<p class="p1"><span class="Apple-converted-space">          </span>const prevCard = (e) =&gt; { e.stopPropagation(); setIsFlipped(false); setCurrentIndex((prev) =&gt; (prev - 1 + vocabData.length) % vocabData.length); };</p>
+<p class="p1"><span class="Apple-converted-space">          </span>const handleFlip = () =&gt; setIsFlipped(!isFlipped);</p>
+<p class="p2"><span class="Apple-converted-space">          </span></p>
+<p class="p1"><span class="Apple-converted-space">          </span>const card = vocabData[currentIndex];</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">          </span>return (</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;div className="max-w-4xl mx-auto flex flex-col items-center"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">              </span>&lt;h2 className="text-2xl font-bold mb-6 text-gray-800"&gt;Yangi so'zlar (Lug'at)&lt;/h2&gt;</p>
+<p class="p2"><span class="Apple-converted-space">              </span></p>
+<p class="p1"><span class="Apple-converted-space">              </span>&lt;div<span class="Apple-converted-space"> </span></p>
+<p class="p1"><span class="Apple-converted-space">                </span>className="w-full max-w-2xl h-80 perspective-1000 cursor-pointer"</p>
+<p class="p1"><span class="Apple-converted-space">                </span>onClick={handleFlip}</p>
+<p class="p1"><span class="Apple-converted-space">              </span>&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;div className={`relative w-full h-full transition-transform duration-500 transform-style-3d ${isFlipped ? 'rotate-y-180' : ''}`}&gt;</p>
+<p class="p2"><span class="Apple-converted-space">                  </span></p>
+<p class="p1"><span class="Apple-converted-space">                  </span>{/* Front */}</p>
+<p class="p1"><span class="Apple-converted-space">                  </span>&lt;div className="absolute w-full h-full backface-hidden bg-white rounded-2xl shadow-xl flex flex-col items-center justify-center border-4 border-emerald-500"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;button<span class="Apple-converted-space"> </span></p>
+<p class="p1"><span class="Apple-converted-space">                      </span>onClick={(e) =&gt; { e.stopPropagation(); playAudio(card.hanzi); }}</p>
+<p class="p1"><span class="Apple-converted-space">                      </span>className="absolute top-4 right-4 p-3 bg-emerald-100 text-emerald-600 rounded-full hover:bg-emerald-200 transition-colors"</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                      </span>&lt;Play size={24} /&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;div className="text-7xl font-bold text-gray-800 mb-4"&gt;{card.hanzi}&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;div className="text-2xl text-gray-500"&gt;{card.pinyin}&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                  </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">                  </span>{/* Back */}</p>
+<p class="p1"><span class="Apple-converted-space">                  </span>&lt;div className="absolute w-full h-full backface-hidden bg-emerald-50 rounded-2xl shadow-xl flex flex-col items-center justify-center border-4 border-emerald-500 rotate-y-180 p-6 text-center"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;button<span class="Apple-converted-space"> </span></p>
+<p class="p1"><span class="Apple-converted-space">                      </span>onClick={(e) =&gt; { e.stopPropagation(); playAudio(card.hanzi); }}</p>
+<p class="p1"><span class="Apple-converted-space">                      </span>className="absolute top-4 right-4 p-3 bg-emerald-200 text-emerald-700 rounded-full hover:bg-emerald-300 transition-colors"</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                      </span>&lt;Play size={24} /&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;div className="text-4xl font-bold text-gray-800 mb-1"&gt;{card.hanzi}&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;div className="text-lg text-emerald-600 mb-4"&gt;{card.pinyin}&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;div className="text-xl font-bold text-gray-800 mb-2"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                       </span>🇺🇿 {card.uzb}</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;div className="text-lg text-gray-600 mb-1"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                       </span>🇷🇺 {card.rus}</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;div className="text-lg text-gray-600"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                       </span>🇬🇧 {card.eng}</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                  </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">              </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">              </span>&lt;div className="flex items-center space-x-6 mt-8"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;button onClick={prevCard} className="p-3 bg-white rounded-full shadow hover:bg-gray-50 text-gray-600 transition-colors"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                  </span>&lt;ChevronLeft size={28} /&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;span className="text-lg font-medium text-gray-500"&gt;{currentIndex + 1} / {vocabData.length}&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;button onClick={nextCard} className="p-3 bg-white rounded-full shadow hover:bg-gray-50 text-gray-600 transition-colors"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                  </span>&lt;ChevronRight size={28} /&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">              </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">              </span>{/* Vocabulary List Table */}</p>
+<p class="p1"><span class="Apple-converted-space">              </span>&lt;div className="w-full mt-16 bg-white rounded-2xl shadow-md overflow-hidden"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;div className="bg-emerald-600 px-6 py-4"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                  </span>&lt;h3 className="text-xl font-bold text-white"&gt;Barcha so'zlar ro'yxati&lt;/h3&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;div className="divide-y divide-gray-100"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                  </span>{vocabData.map((word, idx) =&gt; (</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;div key={idx} className="p-4 flex flex-col sm:flex-row sm:items-center hover:bg-emerald-50 transition-colors"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                      </span>&lt;div className="hidden sm:block w-12 text-center text-gray-400 font-medium"&gt;{idx + 1}&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                      </span>&lt;div className="w-full sm:w-1/4 mb-3 sm:mb-0"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;div className="text-3xl font-bold text-gray-800 mb-1"&gt;{word.hanzi}&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;div className="text-emerald-600 font-medium"&gt;{word.pinyin}&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                      </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                      </span>&lt;div className="w-full sm:w-2/4 space-y-1 text-sm text-gray-600"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;p&gt;&lt;span className="font-semibold text-gray-400"&gt;UZ:&lt;/span&gt; {word.uzb}&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;p&gt;&lt;span className="font-semibold text-gray-400"&gt;RU:&lt;/span&gt; {word.rus}&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;p&gt;&lt;span className="font-semibold text-gray-400"&gt;EN:&lt;/span&gt; {word.eng}&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                      </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                      </span>&lt;div className="w-full sm:w-1/4 flex justify-end mt-3 sm:mt-0"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;button onClick={() =&gt; playAudio(word.hanzi)} className="p-3 text-emerald-500 bg-emerald-100 hover:bg-emerald-200 rounded-full flex items-center justify-center transition-colors"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                          </span>&lt;Play size={20} /&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                      </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                  </span>))}</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">              </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>);</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>function VocabTest() {</p>
+<p class="p1"><span class="Apple-converted-space">          </span>const [questions, setQuestions] = useState([]);</p>
+<p class="p1"><span class="Apple-converted-space">          </span>const [currentIdx, setCurrentIdx] = useState(0);</p>
+<p class="p1"><span class="Apple-converted-space">          </span>const [score, setScore] = useState(0);</p>
+<p class="p1"><span class="Apple-converted-space">          </span>const [showResult, setShowResult] = useState(false);</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">          </span>useEffect(() =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>generateQuiz();</p>
+<p class="p1"><span class="Apple-converted-space">          </span>}, []);</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">          </span>const generateQuiz = () =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>const shuffledVocab = shuffleArray([...vocabData]);</p>
+<p class="p1"><span class="Apple-converted-space">            </span>const quizItems = shuffledVocab.map((word) =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">              </span>let options = [word.uzb];</p>
+<p class="p1"><span class="Apple-converted-space">              </span>while (options.length &lt; 4) {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>let randomWord = vocabData[Math.floor(Math.random() * vocabData.length)].uzb;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>if (!options.includes(randomWord)) {</p>
+<p class="p1"><span class="Apple-converted-space">                  </span>options.push(randomWord);</p>
+<p class="p1"><span class="Apple-converted-space">                </span>}</p>
+<p class="p1"><span class="Apple-converted-space">              </span>}</p>
+<p class="p1"><span class="Apple-converted-space">              </span>return {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>hanzi: word.hanzi,</p>
+<p class="p1"><span class="Apple-converted-space">                </span>options: shuffleArray(options),</p>
+<p class="p1"><span class="Apple-converted-space">                </span>answer: word.uzb</p>
+<p class="p1"><span class="Apple-converted-space">              </span>};</p>
+<p class="p1"><span class="Apple-converted-space">            </span>});</p>
+<p class="p1"><span class="Apple-converted-space">            </span>setQuestions(quizItems);</p>
+<p class="p1"><span class="Apple-converted-space">            </span>setCurrentIdx(0);</p>
+<p class="p1"><span class="Apple-converted-space">            </span>setScore(0);</p>
+<p class="p1"><span class="Apple-converted-space">            </span>setShowResult(false);</p>
+<p class="p1"><span class="Apple-converted-space">          </span>};</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">          </span>const handleAnswer = (selected) =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>if (selected === questions[currentIdx].answer) {</p>
+<p class="p1"><span class="Apple-converted-space">              </span>setScore(score + 1);</p>
+<p class="p1"><span class="Apple-converted-space">            </span>}</p>
+<p class="p1"><span class="Apple-converted-space">            </span>if (currentIdx + 1 &lt; questions.length) {</p>
+<p class="p1"><span class="Apple-converted-space">              </span>setCurrentIdx(currentIdx + 1);</p>
+<p class="p1"><span class="Apple-converted-space">            </span>} else {</p>
+<p class="p1"><span class="Apple-converted-space">              </span>setShowResult(true);</p>
+<p class="p1"><span class="Apple-converted-space">            </span>}</p>
+<p class="p1"><span class="Apple-converted-space">          </span>};</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">          </span>if (questions.length === 0) return null;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">          </span>return (</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;div className="max-w-2xl mx-auto bg-white rounded-2xl shadow-md p-8"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">              </span>&lt;h2 className="text-2xl font-bold mb-6 text-gray-800 text-center"&gt;Lug'at testi: Tarjimasini toping&lt;/h2&gt;</p>
+<p class="p2"><span class="Apple-converted-space">              </span></p>
+<p class="p1"><span class="Apple-converted-space">              </span>{!showResult ? (</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                  </span>&lt;div className="text-right text-gray-500 mb-4 font-medium"&gt;Savol: {currentIdx + 1} / {questions.length}&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                  </span>&lt;div className="text-center mb-8"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;div className="text-7xl font-bold text-gray-800 mb-4"&gt;{questions[currentIdx].hanzi}&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                  </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                  </span>&lt;div className="grid grid-cols-1 md:grid-cols-2 gap-4"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>{questions[currentIdx].options.map((opt, idx) =&gt; (</p>
+<p class="p1"><span class="Apple-converted-space">                      </span>&lt;button</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>key={idx}</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>onClick={() =&gt; handleAnswer(opt)}</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>className="p-4 bg-gray-50 border border-gray-200 rounded-xl hover:bg-emerald-50 hover:border-emerald-500 transition-colors text-lg"</p>
+<p class="p1"><span class="Apple-converted-space">                      </span>&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>{opt}</p>
+<p class="p1"><span class="Apple-converted-space">                      </span>&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>))}</p>
+<p class="p1"><span class="Apple-converted-space">                  </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">              </span>) : (</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;div className="text-center py-10"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                  </span>&lt;div className="text-6xl mb-4"&gt;🏆&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                  </span>&lt;h3 className="text-3xl font-bold text-gray-800 mb-4"&gt;Natija: {score} / {questions.length}&lt;/h3&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                  </span>&lt;button<span class="Apple-converted-space"> </span></p>
+<p class="p1"><span class="Apple-converted-space">                    </span>onClick={generateQuiz}</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>className="px-6 py-3 bg-emerald-600 text-white rounded-full font-medium hover:bg-emerald-700 flex items-center justify-center mx-auto space-x-2 transition-colors"</p>
+<p class="p1"><span class="Apple-converted-space">                  </span>&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;RefreshCcw size={20} /&gt; &lt;span&gt;Qayta boshlash&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                  </span>&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">              </span>)}</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>);</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>function Dialogues() {</p>
+<p class="p1"><span class="Apple-converted-space">          </span>return (</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;div className="max-w-4xl mx-auto space-y-12"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">              </span>{dialogueData.map((dialogue, idx) =&gt; (</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;div key={idx} className="bg-white rounded-2xl shadow-md overflow-hidden"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                  </span>&lt;div className="bg-emerald-600 text-white px-6 py-4"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;h2 className="text-xl font-bold"&gt;{dialogue.title}&lt;/h2&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                  </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                  </span>&lt;div className="p-6 space-y-6"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>{dialogue.lines.map((line, lIdx) =&gt; (</p>
+<p class="p1"><span class="Apple-converted-space">                      </span>&lt;div key={lIdx} className="border-b border-gray-100 pb-4 last:border-0"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;div className="flex items-start"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                          </span>{line.speaker &amp;&amp; &lt;div className="font-bold text-gray-700 w-20 shrink-0 mt-1"&gt;{line.speaker}:&lt;/div&gt;}</p>
+<p class="p1"><span class="Apple-converted-space">                          </span>&lt;div className="flex-grow"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;div className="flex items-center space-x-3 mb-2"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                              </span>&lt;span className="text-2xl font-medium text-gray-900"&gt;{line.hanzi}&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                              </span>&lt;button onClick={() =&gt; playAudio(line.hanzi)} className="text-emerald-500 hover:text-emerald-700 bg-emerald-50 p-2 rounded-full transition-colors"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;Play size={16} /&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                              </span>&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;div className="text-emerald-600 mb-2"&gt;{line.pinyin}&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;div className="text-sm text-gray-600 space-y-1"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                              </span>&lt;p&gt;&lt;span className="font-semibold text-gray-400"&gt;UZ:&lt;/span&gt; {line.uzb}&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                              </span>&lt;p&gt;&lt;span className="font-semibold text-gray-400"&gt;RU:&lt;/span&gt; {line.rus}&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                              </span>&lt;p&gt;&lt;span className="font-semibold text-gray-400"&gt;EN:&lt;/span&gt; {line.eng}&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                          </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                      </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>))}</p>
+<p class="p1"><span class="Apple-converted-space">                  </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">              </span>))}</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>);</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>function Grammar() {</p>
+<p class="p1"><span class="Apple-converted-space">          </span>return (</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;div className="max-w-4xl mx-auto space-y-8"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">              </span>{grammarData.map((item, idx) =&gt; (</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;div key={idx} className="bg-white rounded-2xl shadow-md p-6 border-l-4 border-emerald-500"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                  </span>&lt;h2 className="text-2xl font-bold text-gray-800 mb-4"&gt;{item.titleHanzi} - {item.titleUz}&lt;/h2&gt;</p>
+<p class="p2"><span class="Apple-converted-space">                  </span></p>
+<p class="p1"><span class="Apple-converted-space">                  </span>&lt;div className="space-y-3 mb-6 bg-gray-50 p-4 rounded-lg"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;p className="text-gray-800"&gt;&lt;span className="font-bold"&gt;UZ:&lt;/span&gt; {item.descUz}&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;p className="text-gray-700"&gt;&lt;span className="font-bold"&gt;RU:&lt;/span&gt; {item.descRus}&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;p className="text-gray-700"&gt;&lt;span className="font-bold"&gt;EN:&lt;/span&gt; {item.descEng}&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                  </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">                  </span>&lt;h3 className="font-bold text-gray-700 mb-3"&gt;Misollar (Examples):&lt;/h3&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                  </span>&lt;ul className="space-y-3"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>{item.examples.map((ex, eIdx) =&gt; (</p>
+<p class="p1"><span class="Apple-converted-space">                      </span>&lt;li key={eIdx} className="flex items-center space-x-3 text-lg bg-emerald-50 px-4 py-2 rounded-lg"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;button onClick={() =&gt; playAudio(ex)} className="text-emerald-600 transition-colors"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                          </span>&lt;Play size={18} /&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;span&gt;{ex}&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                      </span>&lt;/li&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>))}</p>
+<p class="p1"><span class="Apple-converted-space">                  </span>&lt;/ul&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">              </span>))}</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>);</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>function GrammarTest() {</p>
+<p class="p1"><span class="Apple-converted-space">          </span>const [answers, setAnswers] = useState(Array(grammarQuizData.length).fill(null));</p>
+<p class="p1"><span class="Apple-converted-space">          </span>const [submitted, setSubmitted] = useState(false);</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">          </span>const handleSelect = (qIdx, optIdx) =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>if(submitted) return;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>const newAnswers = [...answers];</p>
+<p class="p1"><span class="Apple-converted-space">            </span>newAnswers[qIdx] = optIdx;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>setAnswers(newAnswers);</p>
+<p class="p1"><span class="Apple-converted-space">          </span>};</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">          </span>const calculateScore = () =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>let score = 0;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>answers.forEach((ans, idx) =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">              </span>if (ans === grammarQuizData[idx].correct) score++;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>});</p>
+<p class="p1"><span class="Apple-converted-space">            </span>return score;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>};</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">          </span>return (</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;div className="max-w-3xl mx-auto bg-white rounded-2xl shadow-md p-8"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">              </span>&lt;h2 className="text-2xl font-bold mb-8 text-center text-gray-800"&gt;语法测试 (Grammatika testi)&lt;/h2&gt;</p>
+<p class="p2"><span class="Apple-converted-space">              </span></p>
+<p class="p1"><span class="Apple-converted-space">              </span>&lt;div className="space-y-8"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>{grammarQuizData.map((q, qIdx) =&gt; (</p>
+<p class="p1"><span class="Apple-converted-space">                  </span>&lt;div key={qIdx} className="border-b border-gray-100 pb-6 last:border-0"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;p className="text-xl mb-4 font-medium"&gt;{q.q}&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;div className="space-y-2"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                      </span>{q.options.map((opt, optIdx) =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>const isSelected = answers[qIdx] === optIdx;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>const isCorrect = submitted &amp;&amp; optIdx === q.correct;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>const isWrong = submitted &amp;&amp; isSelected &amp;&amp; optIdx !== q.correct;</p>
+<p class="p2"><span class="Apple-converted-space">                        </span></p>
+<p class="p1"><span class="Apple-converted-space">                        </span>let btnClass = "w-full text-left px-4 py-3 rounded-lg border transition-colors ";</p>
+<p class="p2"><span class="Apple-converted-space">                        </span></p>
+<p class="p1"><span class="Apple-converted-space">                        </span>if (submitted) {</p>
+<p class="p1"><span class="Apple-converted-space">                          </span>if (isCorrect) btnClass += "bg-emerald-100 border-emerald-500 text-emerald-800";</p>
+<p class="p1"><span class="Apple-converted-space">                          </span>else if (isWrong) btnClass += "bg-red-100 border-red-500 text-red-800";</p>
+<p class="p1"><span class="Apple-converted-space">                          </span>else btnClass += "bg-gray-50 border-gray-200 text-gray-500 opacity-60";</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>} else {</p>
+<p class="p1"><span class="Apple-converted-space">                          </span>if (isSelected) btnClass += "bg-emerald-50 border-emerald-500 text-emerald-700";</p>
+<p class="p1"><span class="Apple-converted-space">                          </span>else btnClass += "bg-white border-gray-300 hover:bg-gray-50";</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">                        </span>return (</p>
+<p class="p1"><span class="Apple-converted-space">                          </span>&lt;button<span class="Apple-converted-space"> </span></p>
+<p class="p1"><span class="Apple-converted-space">                            </span>key={optIdx}<span class="Apple-converted-space"> </span></p>
+<p class="p1"><span class="Apple-converted-space">                            </span>onClick={() =&gt; handleSelect(qIdx, optIdx)}</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>className={btnClass}</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>disabled={submitted}</p>
+<p class="p1"><span class="Apple-converted-space">                          </span>&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;div className="flex justify-between items-center"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                              </span>&lt;span&gt;{String.fromCharCode(65 + optIdx)}. {opt}&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                              </span>{submitted &amp;&amp; isCorrect &amp;&amp; &lt;CheckCircle2 size={20} className="text-emerald-600" /&gt;}</p>
+<p class="p1"><span class="Apple-converted-space">                              </span>{submitted &amp;&amp; isWrong &amp;&amp; &lt;XCircle size={20} className="text-red-600" /&gt;}</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                          </span>&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>);</p>
+<p class="p1"><span class="Apple-converted-space">                      </span>})}</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                  </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>))}</p>
+<p class="p1"><span class="Apple-converted-space">              </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">              </span>&lt;div className="mt-8 pt-6 border-t border-gray-200 text-center"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>{!submitted ? (</p>
+<p class="p1"><span class="Apple-converted-space">                  </span>&lt;button<span class="Apple-converted-space"> </span></p>
+<p class="p1"><span class="Apple-converted-space">                    </span>onClick={() =&gt; setSubmitted(true)}</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>disabled={answers.includes(null)}</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>className={`px-8 py-3 rounded-full text-lg font-bold text-white transition-colors ${answers.includes(null) ? 'bg-gray-400 cursor-not-allowed' : 'bg-emerald-600 hover:bg-emerald-700'}`}</p>
+<p class="p1"><span class="Apple-converted-space">                  </span>&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>Tekshirish</p>
+<p class="p1"><span class="Apple-converted-space">                  </span>&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>) : (</p>
+<p class="p1"><span class="Apple-converted-space">                  </span>&lt;div className="space-y-4"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;h3 className="text-2xl font-bold text-gray-800"&gt;Sizning natijangiz: {calculateScore()} / {grammarQuizData.length}&lt;/h3&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;button<span class="Apple-converted-space"> </span></p>
+<p class="p1"><span class="Apple-converted-space">                      </span>onClick={() =&gt; { setAnswers(Array(grammarQuizData.length).fill(null)); setSubmitted(false); }}</p>
+<p class="p1"><span class="Apple-converted-space">                      </span>className="px-6 py-2 border-2 border-emerald-600 text-emerald-600 rounded-full hover:bg-emerald-50 font-medium transition-colors"</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                      </span>Qayta ishlash</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                  </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>)}</p>
+<p class="p1"><span class="Apple-converted-space">              </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>);</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>function FillBlanks() {</p>
+<p class="p1"><span class="Apple-converted-space">          </span>const [answers, setAnswers] = useState(Array(fillBlanksData.length).fill(''));</p>
+<p class="p1"><span class="Apple-converted-space">          </span>const [submitted, setSubmitted] = useState(false);</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">          </span>const handleSelect = (idx, value) =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>if(submitted) return;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>const newAnswers = [...answers];</p>
+<p class="p1"><span class="Apple-converted-space">            </span>newAnswers[idx] = value;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>setAnswers(newAnswers);</p>
+<p class="p1"><span class="Apple-converted-space">          </span>};</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">          </span>const calculateScore = () =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>return answers.filter((ans, idx) =&gt; ans === fillBlanksData[idx].answer).length;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>};</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">          </span>return (</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;div className="max-w-4xl mx-auto bg-white rounded-2xl shadow-md p-8"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">              </span>&lt;h2 className="text-2xl font-bold mb-6 text-center text-gray-800"&gt;选词填空 (Kerakli so'zni qo'ying)&lt;/h2&gt;</p>
+<p class="p2"><span class="Apple-converted-space">              </span></p>
+<p class="p1"><span class="Apple-converted-space">              </span>&lt;div className="flex flex-wrap gap-3 justify-center mb-10 bg-gray-50 p-6 rounded-xl border border-gray-200"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>{blankOptions.map((word, idx) =&gt; (</p>
+<p class="p1"><span class="Apple-converted-space">                  </span>&lt;span key={idx} className="px-4 py-2 bg-white border border-emerald-300 text-emerald-700 rounded-lg shadow-sm text-lg font-medium"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>{word}</p>
+<p class="p1"><span class="Apple-converted-space">                  </span>&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>))}</p>
+<p class="p1"><span class="Apple-converted-space">              </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">              </span>&lt;div className="space-y-6"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>{fillBlanksData.map((item, idx) =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">                  </span>const isCorrect = submitted &amp;&amp; answers[idx] === item.answer;</p>
+<p class="p1"><span class="Apple-converted-space">                  </span>const isWrong = submitted &amp;&amp; answers[idx] !== item.answer;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">                  </span>return (</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;div key={idx} className="flex flex-wrap items-center text-lg"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                      </span>&lt;span className="mr-2"&gt;{item.textBefore}&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                      </span>&lt;select<span class="Apple-converted-space"> </span></p>
+<p class="p1"><span class="Apple-converted-space">                        </span>value={answers[idx]}<span class="Apple-converted-space"> </span></p>
+<p class="p1"><span class="Apple-converted-space">                        </span>onChange={(e) =&gt; handleSelect(idx, e.target.value)}</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>disabled={submitted}</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>className={`mx-2 p-1 border-b-2 outline-none font-bold bg-transparent cursor-pointer</p>
+<p class="p1"><span class="Apple-converted-space">                          </span>${submitted ?<span class="Apple-converted-space"> </span></p>
+<p class="p1"><span class="Apple-converted-space">                            </span>(isCorrect ? 'border-emerald-500 text-emerald-600' : 'border-red-500 text-red-600')<span class="Apple-converted-space"> </span></p>
+<p class="p1"><span class="Apple-converted-space">                            </span>: 'border-gray-400 text-emerald-600 focus:border-emerald-600'}`}</p>
+<p class="p1"><span class="Apple-converted-space">                      </span>&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;option value="" disabled&gt;&lt;/option&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>{blankOptions.map(opt =&gt; &lt;option key={opt} value={opt}&gt;{opt}&lt;/option&gt;)}</p>
+<p class="p1"><span class="Apple-converted-space">                      </span>&lt;/select&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                      </span>&lt;span&gt;{item.textAfter}&lt;/span&gt;</p>
+<p class="p2"><span class="Apple-converted-space">                      </span></p>
+<p class="p1"><span class="Apple-converted-space">                      </span>{submitted &amp;&amp; isCorrect &amp;&amp; &lt;CheckCircle2 size={20} className="ml-3 text-emerald-600 inline" /&gt;}</p>
+<p class="p1"><span class="Apple-converted-space">                      </span>{submitted &amp;&amp; isWrong &amp;&amp; (</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;span className="ml-3 flex items-center text-red-600"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                          </span>&lt;XCircle size={20} className="mr-1" /&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                          </span>&lt;span className="text-sm"&gt;T'og'ri javob: {item.answer}&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                      </span>)}</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                  </span>);</p>
+<p class="p1"><span class="Apple-converted-space">                </span>})}</p>
+<p class="p1"><span class="Apple-converted-space">              </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">              </span>&lt;div className="mt-10 text-center border-t pt-6"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                 </span>{!submitted ? (</p>
+<p class="p1"><span class="Apple-converted-space">                  </span>&lt;button<span class="Apple-converted-space"> </span></p>
+<p class="p1"><span class="Apple-converted-space">                    </span>onClick={() =&gt; setSubmitted(true)}</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>disabled={answers.includes('')}</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>className={`px-8 py-3 rounded-full text-lg font-bold text-white transition-colors ${answers.includes('') ? 'bg-gray-400 cursor-not-allowed' : 'bg-emerald-600 hover:bg-emerald-700'}`}</p>
+<p class="p1"><span class="Apple-converted-space">                  </span>&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>Tekshirish</p>
+<p class="p1"><span class="Apple-converted-space">                  </span>&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>) : (</p>
+<p class="p1"><span class="Apple-converted-space">                  </span>&lt;div className="space-y-4"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;h3 className="text-2xl font-bold text-gray-800"&gt;Natija: {calculateScore()} / {fillBlanksData.length}&lt;/h3&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;button<span class="Apple-converted-space"> </span></p>
+<p class="p1"><span class="Apple-converted-space">                      </span>onClick={() =&gt; { setAnswers(Array(fillBlanksData.length).fill('')); setSubmitted(false); }}</p>
+<p class="p1"><span class="Apple-converted-space">                      </span>className="px-6 py-2 border-2 border-emerald-600 text-emerald-600 rounded-full hover:bg-emerald-50 font-medium transition-colors"</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                      </span>Qayta ishlash</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                  </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>)}</p>
+<p class="p1"><span class="Apple-converted-space">              </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>);</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>// --- MAIN APP COMPONENT ---</p>
+<p class="p1"><span class="Apple-converted-space">        </span>function App() {</p>
+<p class="p1"><span class="Apple-converted-space">          </span>const [activeTab, setActiveTab] = useState('flashcards');</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">          </span>return (</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;div className="min-h-screen bg-gray-50 flex flex-col font-sans"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">              </span>&lt;header className="bg-emerald-600 text-white py-6 shadow-md"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;div className="container mx-auto px-4 text-center"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                  </span>&lt;h1 className="text-3xl font-bold"&gt;17-dars: Shéi dōu yǒu bànfǎ kànhǎo nǐ de "bìng"&lt;/h1&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                  </span>&lt;h2 className="text-xl mt-2 text-emerald-100"&gt;Dilfuza Kāng lǎo shī bilan xitoy tilini o'rganmiz&lt;/h2&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">              </span>&lt;/header&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">              </span>&lt;nav className="bg-white shadow-sm sticky top-0 z-10"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;div className="container mx-auto px-4"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                  </span>&lt;div className="flex overflow-x-auto no-scrollbar space-x-2 py-3"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>{[</p>
+<p class="p1"><span class="Apple-converted-space">                      </span>{ id: 'flashcards', label: "Lug'at" },</p>
+<p class="p1"><span class="Apple-converted-space">                      </span>{ id: 'vocabTest', label: "Lug'at testi" },</p>
+<p class="p1"><span class="Apple-converted-space">                      </span>{ id: 'dialogues', label: "Matnlar" },</p>
+<p class="p1"><span class="Apple-converted-space">                      </span>{ id: 'grammar', label: "Grammatika" },</p>
+<p class="p1"><span class="Apple-converted-space">                      </span>{ id: 'grammarTest', label: "Grammatika testi" },</p>
+<p class="p1"><span class="Apple-converted-space">                      </span>{ id: 'exercises', label: "Mashqlar" }</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>].map(tab =&gt; (</p>
+<p class="p1"><span class="Apple-converted-space">                      </span>&lt;button</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>key={tab.id}</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>onClick={() =&gt; setActiveTab(tab.id)}</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>className={`whitespace-nowrap px-4 py-2 rounded-full font-medium transition-colors ${activeTab === tab.id ? 'bg-emerald-600 text-white' : 'bg-gray-100 text-gray-700 hover:bg-gray-200'}`}</p>
+<p class="p1"><span class="Apple-converted-space">                      </span>&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>{tab.label}</p>
+<p class="p1"><span class="Apple-converted-space">                      </span>&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>))}</p>
+<p class="p1"><span class="Apple-converted-space">                  </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">              </span>&lt;/nav&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">              </span>&lt;main className="flex-grow container mx-auto px-4 py-8"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>{activeTab === 'flashcards' &amp;&amp; &lt;Flashcards /&gt;}</p>
+<p class="p1"><span class="Apple-converted-space">                </span>{activeTab === 'vocabTest' &amp;&amp; &lt;VocabTest /&gt;}</p>
+<p class="p1"><span class="Apple-converted-space">                </span>{activeTab === 'dialogues' &amp;&amp; &lt;Dialogues /&gt;}</p>
+<p class="p1"><span class="Apple-converted-space">                </span>{activeTab === 'grammar' &amp;&amp; &lt;Grammar /&gt;}</p>
+<p class="p1"><span class="Apple-converted-space">                </span>{activeTab === 'grammarTest' &amp;&amp; &lt;GrammarTest /&gt;}</p>
+<p class="p1"><span class="Apple-converted-space">                </span>{activeTab === 'exercises' &amp;&amp; &lt;FillBlanks /&gt;}</p>
+<p class="p1"><span class="Apple-converted-space">              </span>&lt;/main&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">              </span>&lt;footer className="bg-gray-800 text-gray-300 text-center py-6 mt-auto"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;div className="container mx-auto px-4"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                  </span>&lt;p&gt;HSK 3 Standard Course - Lesson 17&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                  </span>&lt;p className="mt-2 text-sm"&gt;© 2026 Dilfuza Kāng lǎo shī (telegram@diffila)&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">              </span>&lt;/footer&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>);</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>const root = ReactDOM.createRoot(document.getElementById('root'));</p>
+<p class="p1"><span class="Apple-converted-space">        </span>root.render(&lt;App /&gt;);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/script&gt;</p>
+<p class="p1">&lt;/body&gt;</p>
+<p class="p1">&lt;/html&gt;</p>
+</body>
+</html>
